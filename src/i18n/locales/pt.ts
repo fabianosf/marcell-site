@@ -153,12 +153,8 @@ const pt = {
     intro: "Conte como foi seu atendimento. A avaliação fica neste site e aparece aqui depois que a clínica aprovar.",
     rating_label: "Nota no Google",
     based_on: "Com base em {{count}} avaliações",
-    empty:
-      "Em breve publicamos aqui as avaliações do Google. Enquanto isso, você pode ver o perfil e deixar a sua.",
+    empty: "Seja o primeiro a avaliar. Escolha as estrelas e conte como foi seu atendimento logo abaixo.",
     empty_hint: "Sua opinião ajuda outros pacientes a conhecer a CERO.",
-    whatsapp_praise: "Contar minha experiência pelo WhatsApp",
-    view_google: "Ver no Google",
-    leave_review: "Deixar avaliação",
     source: "Google",
     form: {
       title: "Deixe sua avaliação",

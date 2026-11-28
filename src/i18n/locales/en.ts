@@ -152,11 +152,8 @@ const en = {
     intro: "Tell us how your visit went. Your review stays on this website and appears here after the clinic approves it.",
     rating_label: "Google rating",
     based_on: "Based on {{count}} reviews",
-    empty: "We will publish Google reviews here soon. In the meantime, you can view the profile and leave yours.",
+    empty: "Be the first to leave a review. Pick the stars and tell us about your visit below.",
     empty_hint: "Your feedback helps other patients discover CERO.",
-    whatsapp_praise: "Share my experience on WhatsApp",
-    view_google: "View on Google",
-    leave_review: "Leave a review",
     source: "Google",
     form: {
       title: "Leave your review",

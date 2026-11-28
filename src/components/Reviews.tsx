@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Star } from "lucide-react";
 import { ReviewForm } from "@/components/ReviewForm";
-import { getMapsUrl, hasReviewStats, siteConfig } from "@/lib/site";
+import { hasReviewStats, siteConfig } from "@/lib/site";
 
 type ReviewItem = {
   id?: string;
@@ -27,7 +27,6 @@ const Stars = ({ value, size = "md" }: { value: number; size?: "sm" | "md" | "lg
 
 export const Reviews = () => {
   const { t, i18n } = useTranslation();
-  const mapsUrl = getMapsUrl();
   const { ratingValue, reviewCount, items } = siteConfig.reviews;
   const [siteReviews, setSiteReviews] = useState<ReviewItem[]>([]);
 
@@ -113,14 +112,6 @@ export const Reviews = () => {
         )}
 
         <ReviewForm />
-
-        {mapsUrl && (
-          <p className="mt-8 text-sm text-muted-foreground">
-            <a href={mapsUrl} target="_blank" rel="noopener noreferrer" data-analytics="google_maps_view" className="underline underline-offset-4 hover:text-foreground">
-              {t("reviews.view_google")}
-            </a>
-          </p>
-        )}
       </div>
     </section>
   );

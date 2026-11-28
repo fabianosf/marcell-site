@@ -152,12 +152,8 @@ const es = {
     intro: "Cuéntanos cómo fue tu visita. La opinión queda en este sitio y aparece aquí después de que la clínica la apruebe.",
     rating_label: "Nota en Google",
     based_on: "Según {{count}} opiniones",
-    empty:
-      "Pronto publicaremos aquí las opiniones de Google. Mientras tanto, puedes ver el perfil y dejar la tuya.",
+    empty: "Sé el primero en opinar. Elige las estrellas y cuéntanos cómo fue tu visita aquí abajo.",
     empty_hint: "Tu opinión ayuda a otros pacientes a conocer CERO.",
-    whatsapp_praise: "Contar mi experiencia por WhatsApp",
-    view_google: "Ver en Google",
-    leave_review: "Dejar opinión",
     source: "Google",
     form: {
       title: "Deja tu opinión",
