@@ -1,0 +1,17 @@
+[Unit]
+Description=CERO reviews API (depoimentos do site)
+After=network.target
+
+[Service]
+Type=simple
+User=fabianosf
+WorkingDirectory=/home/fabianosf/cero-reviews
+EnvironmentFile=/etc/cero-reviews.env
+Environment=PORT=3120
+Environment=DATA_FILE=/var/lib/cero-reviews/reviews.json
+ExecStart=/usr/bin/node /home/fabianosf/cero-reviews/reviews-api.mjs
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

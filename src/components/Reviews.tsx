@@ -1,8 +1,18 @@
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ReviewForm } from "@/components/ReviewForm";
-import { getGoogleReviewUrl, getMapsUrl, hasReviewItems, hasReviewStats, siteConfig } from "@/lib/site";
+import { getGoogleReviewUrl, getMapsUrl, hasReviewStats, siteConfig } from "@/lib/site";
+
+type ReviewItem = {
+  id?: string;
+  author: string;
+  rating: number;
+  text: string;
+  date?: string;
+  source: "google" | "site";
+};
 
 const Stars = ({ value, size = "md" }: { value: number; size?: "sm" | "md" | "lg" }) => {
   const cls = size === "lg" ? "h-6 w-6" : size === "sm" ? "h-3.5 w-3.5" : "h-4 w-4";
@@ -17,10 +27,40 @@ const Stars = ({ value, size = "md" }: { value: number; size?: "sm" | "md" | "lg
 };
 
 export const Reviews = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const mapsUrl = getMapsUrl();
   const reviewUrl = getGoogleReviewUrl();
   const { ratingValue, reviewCount, items } = siteConfig.reviews;
+  const [siteReviews, setSiteReviews] = useState<ReviewItem[]>([]);
+
+  // Depoimentos enviados pelo site, já aprovados pela clínica no painel.
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/reviews")
+      .then((r) => (r.ok ? r.json() : { reviews: [] }))
+      .then((data: { reviews?: Array<{ id: string; name: string; rating: number; text: string; date: string }> }) => {
+        if (!alive) return;
+        setSiteReviews(
+          (data.reviews ?? []).map((r) => ({
+            id: r.id,
+            author: r.name,
+            rating: r.rating,
+            text: r.text,
+            date: new Date(r.date).toLocaleDateString(i18n.language),
+            source: "site" as const,
+          })),
+        );
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [i18n.language]);
+
+  const allItems: ReviewItem[] = [
+    ...items.map((item) => ({ ...item, source: "google" as const })),
+    ...siteReviews,
+  ];
 
   return (
     <section id="avaliacoes" aria-labelledby="avaliacoes-title" className="section-pad">
@@ -46,10 +86,13 @@ export const Reviews = () => {
           </div>
         )}
 
-        {hasReviewItems ? (
+        {allItems.length > 0 ? (
           <ul className="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-12">
-            {items.map((item) => (
-              <li key={`${item.author}-${item.date ?? item.text.slice(0, 24)}`} className="border-t border-border pt-6">
+            {allItems.map((item) => (
+              <li
+                key={item.id ?? `${item.author}-${item.date ?? item.text.slice(0, 24)}`}
+                className="border-t border-border pt-6"
+              >
                 <Stars value={item.rating} size="sm" />
                 <blockquote className="mt-4 text-base leading-relaxed text-foreground">
                   <p>“{item.text}”</p>
@@ -57,6 +100,9 @@ export const Reviews = () => {
                 <footer className="mt-4 text-sm text-muted-foreground">
                   <cite className="not-italic font-medium text-foreground">{item.author}</cite>
                   {item.date ? <span className="before:mx-2 before:content-['·']">{item.date}</span> : null}
+                  {item.source === "site" ? (
+                    <span className="block pt-1 text-xs">{t("reviews.form.site_badge")}</span>
+                  ) : null}
                 </footer>
               </li>
             ))}

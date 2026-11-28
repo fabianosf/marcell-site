@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Avaliações enviadas pelo site | CERO</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; color: #111; }
+      h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+      .hint { color: #666; font-size: 0.95rem; }
+      .card { border: 1px solid #ddd; border-radius: 10px; padding: 1rem; margin: 0.75rem 0; }
+      .head { font-weight: 600; }
+      .meta { color: #666; font-size: 0.9rem; }
+      p.text { white-space: pre-wrap; }
+      button { margin: 0.25rem 0.5rem 0 0; padding: 0.4rem 0.8rem; border-radius: 6px; border: 1px solid #888; background: #fff; cursor: pointer; }
+      button.ok { background: #e6f7ec; }
+      button.no { background: #fdecec; }
+    </style>
+  </head>
+  <body>
+    <h1>Avaliações enviadas pelo site</h1>
+    <p class="hint">Aprovadas aparecem no site automaticamente. Rejeitadas e apagadas deixam de aparecer.</p>
+    <div id="list">Carregando...</div>
+    <script>
+      const list = document.getElementById("list");
+
+      const el = (tag, cls, text) => {
+        const node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      };
+
+      const button = (label, cls, onClick) => {
+        const b = el("button", cls, label);
+        b.addEventListener("click", onClick);
+        return b;
+      };
+
+      const statusLabel = { pending: "Pendente", approved: "Aprovada", rejected: "Rejeitada" };
+
+      const act = async (id, method, body) => {
+        const res = await fetch(`/api/admin/reviews/${id}`, {
+          method,
+          headers: { "Content-Type": "application/json" },
+          body: body ? JSON.stringify(body) : undefined,
+        });
+        if (!res.ok) alert("Não foi possível salvar. Recarregue a página.");
+        load();
+      };
+
+      async function load() {
+        const res = await fetch("/api/admin/reviews", { credentials: "same-origin" });
+        if (!res.ok) {
+          list.textContent = "Não autorizado. Entre com o usuário e a senha do painel.";
+          return;
+        }
+        const { reviews } = await res.json();
+        list.replaceChildren();
+        if (!reviews.length) {
+          list.append(el("p", "meta", "Nenhuma avaliação enviada ainda."));
+          return;
+        }
+        for (const rv of reviews) {
+          const card = el("div", "card");
+          card.append(el("div", "head", `${rv.name} · ${rv.rating}/5 · ${statusLabel[rv.status] || rv.status}`));
+          card.append(el("div", "meta", new Date(rv.createdAt).toLocaleString("pt-BR")));
+          card.append(el("p", "text", rv.text));
+          if (rv.status !== "approved") card.append(button("Aprovar", "ok", () => act(rv.id, "POST", { status: "approved" })));
+          if (rv.status !== "rejected") card.append(button("Rejeitar", "no", () => act(rv.id, "POST", { status: "rejected" })));
+          card.append(button("Apagar", "", () => { if (confirm("Apagar esta avaliação?")) act(rv.id, "DELETE"); }));
+          list.append(card);
+        }
+      }
+
+      load();
+    </script>
+  </body>
+</html>
