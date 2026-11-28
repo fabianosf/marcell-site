@@ -149,8 +149,8 @@ const pt = {
     },
   },
   reviews: {
-    title: "Avaliações no Google",
-    intro: "O que pacientes dizem sobre o atendimento na CERO. As avaliações vêm do Google.",
+    title: "Avaliações",
+    intro: "Conte como foi seu atendimento. A avaliação fica neste site e aparece aqui depois que a clínica aprovar.",
     rating_label: "Nota no Google",
     based_on: "Com base em {{count}} avaliações",
     empty:
@@ -162,13 +162,13 @@ const pt = {
     source: "Google",
     form: {
       title: "Deixe sua avaliação",
-      intro: "Conte sua experiência na CERO. Sua mensagem chega direto no WhatsApp da clínica, e a equipe decide quais depoimentos publicar.",
+      intro: "Escolha as estrelas e escreva sua experiência. Nada abre outra página: o envio fica aqui no site.",
       name: "Seu nome ou iniciais",
       name_placeholder: "Ex.: Maria S.",
       rating: "Sua nota",
       stars: "{{n}} de 5",
       text: "Sua experiência",
-      disclaimer: "Esta mensagem não é uma avaliação do Google. Para avaliar no Google, use o botão acima.",
+      disclaimer: "Sua avaliação fica no site da CERO depois da revisão da equipe.",
       submit: "Enviar avaliação",
       sending: "Enviando...",
       success: "Obrigado! Recebemos sua avaliação. Ela aparece aqui depois de revisada pela equipe.",

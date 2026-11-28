@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Star } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { ReviewForm } from "@/components/ReviewForm";
-import { getGoogleReviewUrl, getMapsUrl, hasReviewStats, siteConfig } from "@/lib/site";
+import { getMapsUrl, hasReviewStats, siteConfig } from "@/lib/site";
 
 type ReviewItem = {
   id?: string;
@@ -29,7 +28,6 @@ const Stars = ({ value, size = "md" }: { value: number; size?: "sm" | "md" | "lg
 export const Reviews = () => {
   const { t, i18n } = useTranslation();
   const mapsUrl = getMapsUrl();
-  const reviewUrl = getGoogleReviewUrl();
   const { ratingValue, reviewCount, items } = siteConfig.reviews;
   const [siteReviews, setSiteReviews] = useState<ReviewItem[]>([]);
 
@@ -114,24 +112,15 @@ export const Reviews = () => {
           </div>
         )}
 
-        <div className="mt-10 flex flex-wrap gap-3">
-          {mapsUrl && (
-            <>
-              <Button asChild size="lg" className="h-12 rounded-full bg-primary px-7 text-base text-primary-foreground hover:bg-primary-dark">
-                <a href={mapsUrl} target="_blank" rel="noopener noreferrer" data-analytics="google_maps_view">
-                  {t("reviews.view_google")}
-                </a>
-              </Button>
-              <Button asChild size="lg" variant="outline" className="h-12 rounded-full border-foreground/25 bg-transparent px-7 text-base">
-                <a href={reviewUrl} target="_blank" rel="noopener noreferrer" data-analytics="google_review_click">
-                  {t("reviews.leave_review")}
-                </a>
-              </Button>
-            </>
-          )}
-        </div>
-
         <ReviewForm />
+
+        {mapsUrl && (
+          <p className="mt-8 text-sm text-muted-foreground">
+            <a href={mapsUrl} target="_blank" rel="noopener noreferrer" data-analytics="google_maps_view" className="underline underline-offset-4 hover:text-foreground">
+              {t("reviews.view_google")}
+            </a>
+          </p>
+        )}
       </div>
     </section>
   );

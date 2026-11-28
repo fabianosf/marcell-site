@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
+import { Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getWhatsAppHref, hasWhatsApp } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
@@ -13,13 +14,13 @@ type Status = "idle" | "sending" | "done" | "error";
 export const ReviewForm = () => {
   const { t } = useTranslation();
   const [name, setName] = useState("");
-  const [rating, setRating] = useState("5");
+  const [rating, setRating] = useState(5);
   const [text, setText] = useState("");
   const [website, setWebsite] = useState(""); // honeypot: campo oculto para robôs
   const [status, setStatus] = useState<Status>("idle");
 
   const fallbackHref = hasWhatsApp
-    ? getWhatsAppHref(t("reviews.form.message", { name: name.trim(), rating, text: text.trim() }))
+    ? getWhatsAppHref(t("reviews.form.message", { name: name.trim(), rating: String(rating), text: text.trim() }))
     : "";
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -29,13 +30,13 @@ export const ReviewForm = () => {
       const res = await fetch("/api/reviews", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: name.trim(), rating: Number(rating), text: text.trim(), website }),
+        body: JSON.stringify({ name: name.trim(), rating, text: text.trim(), website }),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      trackEvent("review_form_submit", { rating });
+      trackEvent("review_form_submit", { rating: String(rating) });
       setName("");
       setText("");
-      setRating("5");
+      setRating(5);
       setStatus("done");
     } catch {
       setStatus("error");
@@ -43,38 +44,45 @@ export const ReviewForm = () => {
   };
 
   return (
-    <form onSubmit={onSubmit} aria-labelledby="review-form-title" className="mt-14 max-w-[52ch] border-t border-border pt-10">
+    <form onSubmit={onSubmit} aria-labelledby="review-form-title" className="mt-10 max-w-[52ch] border-t border-border pt-8">
       <h3 id="review-form-title" className="font-display text-2xl text-foreground">
         {t("reviews.form.title")}
       </h3>
       <p className="mt-2 text-base text-muted-foreground">{t("reviews.form.intro")}</p>
 
-      <div className="mt-6 grid gap-5 sm:grid-cols-[1fr_11rem]">
-        <label className="block text-sm font-medium text-foreground">
-          {t("reviews.form.name")}
-          <input
-            type="text"
-            required
-            minLength={2}
-            maxLength={60}
-            autoComplete="name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder={t("reviews.form.name_placeholder")}
-            className={fieldCls}
-          />
-        </label>
-        <label className="block text-sm font-medium text-foreground">
-          {t("reviews.form.rating")}
-          <select value={rating} onChange={(e) => setRating(e.target.value)} className={fieldCls}>
-            {[5, 4, 3, 2, 1].map((n) => (
-              <option key={n} value={String(n)}>
-                {t("reviews.form.stars", { n })}
-              </option>
-            ))}
-          </select>
-        </label>
+      <div className="mt-6">
+        <p className="text-sm font-medium text-foreground">{t("reviews.form.rating")}</p>
+        <div className="mt-2 flex gap-1" role="radiogroup" aria-label={t("reviews.form.rating")}>
+          {[1, 2, 3, 4, 5].map((n) => (
+            <button
+              key={n}
+              type="button"
+              role="radio"
+              aria-checked={rating === n}
+              aria-label={t("reviews.form.stars", { n })}
+              onClick={() => setRating(n)}
+              className="grid h-11 w-11 place-items-center rounded-full text-primary hover:bg-primary/10"
+            >
+              <Star className={`h-7 w-7 ${n <= rating ? "fill-current" : "opacity-30"}`} />
+            </button>
+          ))}
+        </div>
       </div>
+
+      <label className="mt-5 block text-sm font-medium text-foreground">
+        {t("reviews.form.name")}
+        <input
+          type="text"
+          required
+          minLength={2}
+          maxLength={60}
+          autoComplete="name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder={t("reviews.form.name_placeholder")}
+          className={fieldCls}
+        />
+      </label>
 
       <label className="mt-5 block text-sm font-medium text-foreground">
         {t("reviews.form.text")}
