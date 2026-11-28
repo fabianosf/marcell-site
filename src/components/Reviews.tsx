@@ -1,15 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  getGoogleReviewUrl,
-  getMapsUrl,
-  getWhatsAppHref,
-  hasReviewItems,
-  hasReviewStats,
-  hasWhatsApp,
-  siteConfig,
-} from "@/lib/site";
+import { ReviewForm } from "@/components/ReviewForm";
+import { getGoogleReviewUrl, getMapsUrl, hasReviewItems, hasReviewStats, siteConfig } from "@/lib/site";
 
 const Stars = ({ value, size = "md" }: { value: number; size?: "sm" | "md" | "lg" }) => {
   const cls = size === "lg" ? "h-6 w-6" : size === "sm" ? "h-3.5 w-3.5" : "h-4 w-4";
@@ -90,14 +83,9 @@ export const Reviews = () => {
               </Button>
             </>
           )}
-          {hasWhatsApp && !hasReviewItems && (
-            <Button asChild size="lg" variant="outline" className="h-12 rounded-full border-foreground/25 bg-transparent px-7 text-base">
-              <a href={getWhatsAppHref(t("cta.whatsapp_praise"))} target="_blank" rel="noopener noreferrer">
-                {t("reviews.whatsapp_praise")}
-              </a>
-            </Button>
-          )}
         </div>
+
+        <ReviewForm />
       </div>
     </section>
   );

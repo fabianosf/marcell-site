@@ -160,6 +160,18 @@ const pt = {
     view_google: "Ver no Google",
     leave_review: "Deixar avaliação",
     source: "Google",
+    form: {
+      title: "Deixe sua avaliação",
+      intro: "Conte sua experiência na CERO. Sua mensagem chega direto no WhatsApp da clínica, e a equipe decide quais depoimentos publicar.",
+      name: "Seu nome ou iniciais",
+      name_placeholder: "Ex.: Maria S.",
+      rating: "Sua nota",
+      stars: "{{n}} de 5",
+      text: "Sua experiência",
+      disclaimer: "Esta mensagem não é uma avaliação do Google. Para avaliar no Google, use o botão acima.",
+      submit: "Enviar pelo WhatsApp",
+      message: "Olá! Quero deixar uma avaliação sobre a CERO (pelo site).\n\nNome: {{name}}\nNota: {{rating}} de 5\n\n{{text}}",
+    },
   },
   faq: {
     title: "Dúvidas frequentes",

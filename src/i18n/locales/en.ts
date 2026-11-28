@@ -158,6 +158,18 @@ const en = {
     view_google: "View on Google",
     leave_review: "Leave a review",
     source: "Google",
+    form: {
+      title: "Leave your review",
+      intro: "Tell us about your experience at CERO. Your message goes straight to the clinic's WhatsApp, and the team decides which testimonials to publish.",
+      name: "Your name or initials",
+      name_placeholder: "e.g. Mary S.",
+      rating: "Your rating",
+      stars: "{{n}} of 5",
+      text: "Your experience",
+      disclaimer: "This message is not a Google review. To review on Google, use the button above.",
+      submit: "Send via WhatsApp",
+      message: "Hello! I would like to leave a review about CERO (via the website).\n\nName: {{name}}\nRating: {{rating}} of 5\n\n{{text}}",
+    },
   },
   faq: {
     title: "Frequently asked questions",

@@ -159,6 +159,18 @@ const es = {
     view_google: "Ver en Google",
     leave_review: "Dejar opinión",
     source: "Google",
+    form: {
+      title: "Deja tu opinión",
+      intro: "Cuéntanos tu experiencia en CERO. Tu mensaje llega directo al WhatsApp de la clínica, y el equipo decide qué testimonios publicar.",
+      name: "Tu nombre o iniciales",
+      name_placeholder: "Ej.: María S.",
+      rating: "Tu calificación",
+      stars: "{{n}} de 5",
+      text: "Tu experiencia",
+      disclaimer: "Este mensaje no es una opinión de Google. Para opinar en Google, usa el botón de arriba.",
+      submit: "Enviar por WhatsApp",
+      message: "¡Hola! Quiero dejar una opinión sobre CERO (desde la web).\n\nNombre: {{name}}\nCalificación: {{rating}} de 5\n\n{{text}}",
+    },
   },
   faq: {
     title: "Preguntas frecuentes",
