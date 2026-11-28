@@ -41,11 +41,10 @@ export const siteConfig = {
   },
   /** Texto usado no mapa embutido. */
   mapQuery: "Av. Nossa Senhora de Copacabana, 330, Copacabana, Rio de Janeiro, RJ",
-  /**
-   * Link oficial do Google Meu Negócio / Maps (cole o link da ficha quando tiver).
-   * Hoje aponta para o endereço no Maps; troque pelo g.page / maps/place da CERO.
-   */
-  googleMapsUrl: "https://maps.app.goo.gl/PQgrRyyxVunk6MpC8",
+  /** Ficha oficial da CERO no Google (Meu Negócio). */
+  googleMapsUrl: "https://g.page/r/CZsxkyaelDyXEBM",
+  /** Página para o paciente deixar avaliação no Google. */
+  googleReviewUrl: "https://g.page/r/CZsxkyaelDyXEBM/review",
 
   /**
    * Avaliações Google exibidas no site.
@@ -106,6 +105,9 @@ export const getMapsUrl = () => {
   if (!siteConfig.mapQuery.trim()) return "";
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.mapQuery)}`;
 };
+
+/** Link para o paciente deixar avaliação (fallback: ficha no Google). */
+export const getGoogleReviewUrl = () => siteConfig.googleReviewUrl.trim() || getMapsUrl();
 
 export const hasReviewStats =
   siteConfig.reviews.ratingValue > 0 && siteConfig.reviews.reviewCount > 0;
